@@ -1,0 +1,35 @@
+{
+  "name": "actus-api-profile-pic",
+  "version": "0.1.0",
+  "description": "Fetch, cache and serve WhatsApp profile pictures. LID-aware, CDN-safe, storage-agnostic, zero dependencies. Works with Baileys.",
+  "license": "MIT",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "baileys",
+    "whatsapp",
+    "profile-picture",
+    "avatar",
+    "lid",
+    "whatsapp-web",
+    "actus-api"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/diegobelarmino/actus-api.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

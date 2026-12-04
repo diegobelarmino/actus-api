@@ -1,0 +1,47 @@
+{
+  "name": "actus-api-send",
+  "version": "0.1.0",
+  "description": "Envio de mensagens WhatsApp confiável sobre actus-api: normalização de número, cadência anti-ban, retry com backoff e lote com relatório por item.",
+  "license": "MIT",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "files": [
+    "src",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "example": "node examples/basico.js"
+  },
+  "keywords": [
+    "whatsapp",
+    "whatsapp-api",
+    "baileys",
+    "send-message",
+    "rate-limit",
+    "retry",
+    "batch",
+    "actus-api"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/diegobelarmino/actus-api.git"
+  },
+  "peerDependencies": {
+    "actus-api": ">=0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "actus-api": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

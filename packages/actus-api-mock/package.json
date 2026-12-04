@@ -1,0 +1,36 @@
+{
+  "name": "actus-api-mock",
+  "version": "0.1.0",
+  "description": "WhatsApp falso em memória para testar bots sem número real: sendMessage, eventos, latência e injeção de falha.",
+  "license": "MIT",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "files": [
+    "src",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "whatsapp",
+    "mock",
+    "testing",
+    "baileys",
+    "actus-api",
+    "fake"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/diegobelarmino/actus-api.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

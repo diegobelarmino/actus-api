@@ -1,0 +1,45 @@
+{
+  "name": "actus-api",
+  "version": "0.1.0",
+  "description": "Provider-agnostic WhatsApp session engine that keeps instances online: auth state, instance lock, reconnect, keepalive, health check and watchdog. Baileys adapter included.",
+  "license": "MIT",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "files": [
+    "src",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "peerDependencies": {
+    "@whiskeysockets/baileys": ">=6.7.0"
+  },
+  "peerDependenciesMeta": {
+    "@whiskeysockets/baileys": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "whatsapp",
+    "whatsapp-api",
+    "baileys",
+    "session-manager",
+    "reconnect",
+    "keepalive",
+    "watchdog",
+    "actus-api"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/diegobelarmino/actus-api.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

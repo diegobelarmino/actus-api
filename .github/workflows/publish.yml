@@ -1,0 +1,51 @@
+name: Publicar pacote no npm
+
+# Publicação por pacote, manual.
+#
+# Primeira publicação de cada pacote é local (o npm só aceita Trusted Publisher
+# para pacote que já existe). Depois de configurar em npmjs.com → pacote →
+# Settings → Trusted Publisher (workflow: publish.yml, environment: npm),
+# as próximas saem por aqui, com provenance e sem token.
+
+on:
+  workflow_dispatch:
+    inputs:
+      pacote:
+        description: Nome do pacote (actus-api, actus-api-send, actus-api-mock...)
+        required: true
+      versao:
+        description: Versão já commitada (ex. 0.1.0)
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    name: ${{ inputs.pacote }}@${{ inputs.versao }}
+    runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/${{ inputs.pacote }}
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
+
+      - name: npm atualizado
+        run: npm install -g npm@latest
+
+      - name: Instalar e testar
+        run: |
+          npm install --ignore-scripts
+          npm test
+
+      - name: Publicar com provenance
+        run: npm publish --workspace packages/${{ inputs.pacote }} --provenance --access public

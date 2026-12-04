@@ -1,0 +1,16 @@
+{
+  "name": "actus-api-workspace",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Actus API — a provider-agnostic WhatsApp engine that keeps sessions online.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "npm run test --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
