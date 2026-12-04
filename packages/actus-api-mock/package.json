@@ -30,7 +30,6 @@
     "url": "git+https://github.com/diegobelarmino/actus-api.git"
   },
   "publishConfig": {
-    "access": "public",
-    "provenance": true
+    "access": "public"
   }
 }
