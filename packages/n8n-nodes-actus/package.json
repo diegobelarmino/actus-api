@@ -1,0 +1,55 @@
+{
+  "name": "@diegobelarmino/n8n-nodes-actus",
+  "version": "0.1.0",
+  "description": "Nodes do n8n para a Actus API: enviar mensagem, mídia, status digitando/gravando e consultar instância do WhatsApp.",
+  "keywords": [
+    "n8n",
+    "n8n-community-node-package",
+    "whatsapp",
+    "actus",
+    "actus-api",
+    "baileys",
+    "automation"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Diego Belarmino"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/diegobelarmino/actus-api.git"
+  },
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/ActusApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Actus/Actus.node.js"
+    ]
+  },
+  "devDependencies": {
+    "n8n-workflow": "^1.0.0",
+    "typescript": "^5.7.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

@@ -15,6 +15,7 @@ o núcleo não depende do nome nem da lib: qualquer socket que exponha
 | [`actus-api-profile-pic`](./packages/actus-api-profile-pic) | Foto de perfil que não quebra (CDN 403, LID, cache) | ✅ v0.1 |
 | [`actus-api-send`](./packages/actus-api-send) | Envio confiável: número normalizado, cadência anti-ban, retry e lote | ✅ v0.1 |
 | [`actus-api-mock`](./packages/actus-api-mock) | Testar bots sem número real (fake WhatsApp em memória) | ✅ v0.1 |
+| [`@diegobelarmino/n8n-nodes-actus`](./packages/n8n-nodes-actus) | Nodes do n8n: mensagem, mídia, digitando/gravando e instância | ✅ v0.1 |
 | `actus-api-store-redis` | Auth state e locks em Redis para multi-processo | 📋 planejado |
 | `actus-api-store-postgres` | Auth state e locks em Postgres | 📋 planejado |
 | `actus-api-webjs-compat` | Camada de migração `whatsapp-web.js` → Actus API | 📋 planejado |
