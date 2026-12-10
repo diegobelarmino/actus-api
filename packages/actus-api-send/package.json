@@ -32,6 +32,11 @@
     "type": "git",
     "url": "git+https://github.com/diegobelarmino/actus-api.git"
   },
+  "homepage": "https://github.com/diegobelarmino/actus-api/tree/main/packages/actus-api-send#readme",
+  "bugs": {
+    "url": "https://github.com/diegobelarmino/actus-api/issues"
+  },
+  "author": "Diego Belarmino (https://github.com/diegobelarmino)",
   "peerDependencies": {
     "actus-api": ">=0.1.0"
   },

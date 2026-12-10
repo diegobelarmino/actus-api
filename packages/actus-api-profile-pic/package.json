@@ -29,6 +29,11 @@
     "type": "git",
     "url": "git+https://github.com/diegobelarmino/actus-api.git"
   },
+  "homepage": "https://github.com/diegobelarmino/actus-api/tree/main/packages/actus-api-profile-pic#readme",
+  "bugs": {
+    "url": "https://github.com/diegobelarmino/actus-api/issues"
+  },
+  "author": "Diego Belarmino (https://github.com/diegobelarmino)",
   "publishConfig": {
     "access": "public"
   }

@@ -5,6 +5,16 @@ separadamente no npm.
 
 ## [Não lançado]
 
+### Repositório e segurança
+
+- `auth_states/`, `auth_info/` e arquivos de sessão entram no `.gitignore`.
+- `SECURITY.md` com canal privado para vulnerabilidades.
+- Dependabot semanal para npm e mensal para Actions.
+- Templates de issue e pull request.
+- Metadados de npm (`homepage`, `bugs`, `author`) nos cinco pacotes.
+- CI passa a conferir o tarball de cada pacote com `npm pack --dry-run`.
+- `ROADMAP.md` sincronizado com o que já foi publicado.
+
 ## 0.1.0 — 2026-12-04
 
 Primeira versão dos quatro pacotes.

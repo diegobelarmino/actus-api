@@ -13,11 +13,16 @@
   ],
   "license": "MIT",
   "author": {
-    "name": "Diego Belarmino"
+    "name": "Diego Belarmino",
+    "url": "https://github.com/diegobelarmino"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/diegobelarmino/actus-api.git"
+  },
+  "homepage": "https://github.com/diegobelarmino/actus-api/tree/main/packages/n8n-nodes-actus#readme",
+  "bugs": {
+    "url": "https://github.com/diegobelarmino/actus-api/issues"
   },
   "main": "dist/index.js",
   "scripts": {

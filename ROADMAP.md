@@ -21,8 +21,8 @@ socket, com reconexão, keepalive, watchdog e shutdown limpo.
 **Próximos:**
 - [ ] store Redis e Postgres
 - [ ] métricas prontas para OpenTelemetry
-- [ ] exemplo de servidor HTTP com QR
-- [ ] publicar `0.1.0`
+- [ ] exemplo de servidor HTTP com QR (hoje é só trecho no README)
+- [x] publicar `0.1.0` no npm
 
 ---
 
@@ -35,31 +35,37 @@ positivo/negativo, TTL, `invalidate`/`remove`.
 
 **Próximos:**
 - [ ] adaptador R2/S3 oficial
-- [ ] exemplo com Express
-- [ ] CI (Node 18/20/22) + release automático
+- [ ] exemplo executável em `examples/`
+- [x] CI em Node 18/20/22
+- [ ] release automático via Trusted Publishing (hoje é manual)
 
 ---
 
-## 3. `actus-api-mock` 🚧
+## 3. `actus-api-mock` ✅ v0.1
 
 **Dor:** testar bot exige número real; testes são flaky e podem banir conta.
 
-**API alvo:**
+**Entregue:**
 
 ```js
-const wa = await createMockWhatsApp();
-const sock = wa.socket();
+const { createMockSocket } = require('actus-api-mock');
 
-await wa.receiveText('5511...@s.whatsapp.net', 'oi');
-assert.equal(wa.sent[0].text, 'Olá!');
+const sock = createMockSocket({ latenciaMs: 0 });
+await sock.sendMessage('5511...@s.whatsapp.net', { text: 'oi' });
+sock.enviadas.length; // 1
+sock.receber('5511...@s.whatsapp.net', 'bom dia');
 ```
 
-**Entregáveis:**
-- socket fake com `sendMessage`, `profilePictureUrl`, `sendPresence`
-- eventos `messages.upsert`, `connection.update`
-- fixtures de texto, imagem, áudio e documento
-- helpers de asserção
-- integração com `node:test` e Vitest
+- socket fake com `sendMessage`, `profilePictureUrl` e `ev.on`
+- eventos `messages.upsert` (envio e recebimento)
+- injeção de falha com `falharProximas(n, erro)`
+- helpers de asserção (`enviadas`, `ultima`, `limpar`)
+- `node:test` nos testes do próprio pacote
+
+**Próximos:**
+- [ ] fixtures de imagem, áudio e documento
+- [ ] eventos de `connection.update`
+- [ ] receita de integração com Vitest
 
 ---
 
@@ -139,12 +145,12 @@ sessão.
 
 ## Checklist de publicação (todos)
 
-- [ ] licença MIT no pacote
-- [ ] README com problema → solução → exemplo de 10 linhas
-- [ ] `node --test` no CI (18/20/22)
-- [ ] `npm publish --access public`
-- [ ] GitHub topics: `whatsapp`, `whatsapp-api`, `baileys`, `actus-api`
-- [ ] issue/PR templates + `CONTRIBUTING.md`
+- [x] licença MIT no pacote
+- [x] README com problema → solução → exemplo de 10 linhas
+- [x] `node --test` no CI (18/20/22)
+- [x] `npm publish --access public` (0.1.0 em 2026-12-04)
+- [x] GitHub topics: `whatsapp`, `whatsapp-api`, `baileys`, `actus-api`
+- [x] issue/PR templates + `CONTRIBUTING.md` + `SECURITY.md`
 - [ ] responder issues em < 48h (isso gera os 20+ contribuidores)
 
 ## Como isso conversa com o Claude for Open Source

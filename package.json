@@ -4,6 +4,15 @@
   "version": "0.0.0",
   "description": "Actus API — a provider-agnostic WhatsApp engine that keeps sessions online.",
   "license": "MIT",
+  "author": "Diego Belarmino (https://github.com/diegobelarmino)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/diegobelarmino/actus-api.git"
+  },
+  "bugs": {
+    "url": "https://github.com/diegobelarmino/actus-api/issues"
+  },
+  "homepage": "https://github.com/diegobelarmino/actus-api#readme",
   "workspaces": [
     "packages/*"
   ],

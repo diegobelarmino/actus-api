@@ -62,8 +62,8 @@ POST {{asyncSendEndpoint}}
 ## Operações que não têm rota confirmada
 
 `Marcar como Lido`, `Enviar Localização`, `Enviar Contato`, `Listar Conversas` e
-`Buscar Mensagens` existem no pacote antigo da Formula CRM, mas não encontrei rota
-correspondente na Actus. Em vez de inventar endpoint, use **Requisição
+`Buscar Mensagens` existem em integrações antigas, mas não têm rota pública
+documentada na Actus. Em vez de inventar endpoint, use **Requisição
 Personalizada** — quando a rota for confirmada, essas operações entram como
 primeira classe.
 
@@ -76,7 +76,8 @@ npm run typecheck
 ```
 
 O pacote é TypeScript compilado para CommonJS. O n8n lê os caminhos declarados em
-`package.json` → `n8n`.
+`package.json` → `n8n`. O `dist/` não é versionado: o build roda no
+`prepublishOnly`.
 
 ## Licença
 
