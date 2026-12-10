@@ -1,0 +1,32 @@
+name: Ideia
+description: Proposta de funcionalidade ou novo pacote
+labels: [enhancement]
+body:
+  - type: textarea
+    id: dor
+    attributes:
+      label: Qual dor isso resolve
+      description: Descreva o problema real antes da solução.
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Proposta
+      description: API, comportamento e alternativas consideradas.
+    validations:
+      required: true
+  - type: input
+    id: pacote
+    attributes:
+      label: Pacote afetado (se houver)
+      placeholder: actus-api-send
+  - type: checkboxes
+    id: regras
+    attributes:
+      label: Regras do monorepo
+      options:
+        - label: Cabe em um pacote publicável sozinho, com README, teste e exemplo.
+          required: true
+        - label: Não depende de código do CRM privado nem de credenciais.
+          required: true

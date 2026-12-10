@@ -2,7 +2,20 @@ node_modules/
 dist/
 coverage/
 *.log
+
+# Segredos e credenciais locais
 .env
 .env.*
 !.env.example
+
+# Sessões do WhatsApp (creds.json, keys.json) — nunca comitar
+auth/
+auth_states/
+auth_info/
+baileys_store/
+*.session
+*.session.json
+
+# Sistema
 .DS_Store
+Thumbs.db

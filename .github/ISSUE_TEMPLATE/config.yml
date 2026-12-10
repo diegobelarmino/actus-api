@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Vulnerabilidade de segurança
+    url: https://github.com/diegobelarmino/actus-api/security/advisories/new
+    about: Não abra issue pública para falhas de segurança. Use o canal privado.
+  - name: Documentação dos pacotes
+    url: https://github.com/diegobelarmino/actus-api#pacotes
+    about: README do monorepo com os links de cada pacote.
