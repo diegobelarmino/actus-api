@@ -12,6 +12,12 @@ separadamente no npm.
 - Dependabot semanal para npm e mensal para Actions.
 - Templates de issue e pull request.
 - Metadados de npm (`homepage`, `bugs`, `author`) nos cinco pacotes.
+- Credencial do n8n sem domínio do fornecedor por padrão: `baseUrl` usa
+  `https://sua-instancia.exemplo` como placeholder.
+- `n8n-workflow` atualizado para `^3.5.3` (remove `form-data@4.0.0` vulnerável).
+- `npm audit --omit=dev` limpo; resta um aviso `high` de `zod` que só existe nas
+  dependências de desenvolvimento do `n8n-workflow` e será resolvido quando o
+  n8n migrar para o zod 4.
 - CI passa a conferir o tarball de cada pacote com `npm pack --dry-run`.
 - `ROADMAP.md` sincronizado com o que já foi publicado.
 

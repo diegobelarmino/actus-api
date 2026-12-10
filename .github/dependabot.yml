@@ -14,6 +14,15 @@ updates:
           - patch
     commit-message:
       prefix: chore(deps)
+    # TypeScript 7 ainda não é suportado pelo n8n-workflow; só entramos quando o
+    # ecossistema acompanhar (o PR major quebra o build).
+    ignore:
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
+      # zod é dependência de desenvolvimento do n8n-workflow (pin 3.25.76).
+      # Não é empacotado nem roda em produção; só sobe quando o n8n migrar.
+      - dependency-name: zod
 
   - package-ecosystem: github-actions
     directory: /

@@ -27,7 +27,7 @@ Crie uma credencial **Actus API**:
 
 | Campo | Exemplo |
 | --- | --- |
-| URL da API | `https://app.actussistemas.com` (sem `/api/v1`) |
+| URL da API | `https://sua-instancia.exemplo` (sem `/api/v1`) |
 | API Key | a chave enviada no header `X-API-Key` |
 
 O teste da credencial chama `GET /api/v1/whatsapp/instances`.

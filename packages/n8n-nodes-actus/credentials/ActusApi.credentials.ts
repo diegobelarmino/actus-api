@@ -17,8 +17,8 @@ export class ActusApi implements ICredentialType {
       displayName: 'URL da API',
       name: 'baseUrl',
       type: 'string',
-      default: 'https://app.actussistemas.com',
-      placeholder: 'https://app.actussistemas.com',
+      default: 'https://sua-instancia.exemplo',
+      placeholder: 'https://sua-instancia.exemplo',
       description: 'URL base, sem /api/v1 no final',
     },
     {
