@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -21,3 +24,22 @@ jobs:
         run: npm install --ignore-scripts
       - name: Test
         run: npm test
+
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: npm install --ignore-scripts
+      - name: Build (n8n)
+        run: npm run build --workspace packages/n8n-nodes-actus
+      - name: Conferir tarball de cada pacote
+        run: |
+          for pacote in actus-api actus-api-send actus-api-mock actus-api-profile-pic n8n-nodes-actus; do
+            echo "::group::$pacote"
+            npm pack --workspace "packages/$pacote" --dry-run
+            echo "::endgroup::"
+          done
