@@ -1,9 +1,9 @@
-# actus-api-mock
+# @diegobelarmino/actus-api-mock
 
 WhatsApp falso, em memória, para testar bot sem número real, sem QR e sem rede.
 
 ```bash
-npm install --save-dev actus-api-mock
+npm install --save-dev @diegobelarmino/actus-api-mock
 ```
 
 ## Por quê
@@ -15,8 +15,8 @@ quando você **quer** que o envio falhe.
 ## Uso
 
 ```js
-const { createMockSocket } = require('actus-api-mock');
-const { createSender } = require('actus-api-send');
+const { createMockSocket } = require('@diegobelarmino/actus-api-mock');
+const { createSender } = require('@diegobelarmino/actus-api-send');
 
 const sock = createMockSocket();
 const enviar = createSender({ sock, intervaloMs: 0, jitterMs: 0, dormir: async () => {} });

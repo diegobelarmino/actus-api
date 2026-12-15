@@ -48,7 +48,7 @@ positivo/negativo, TTL, `invalidate`/`remove`.
 **Entregue:**
 
 ```js
-const { createMockSocket } = require('actus-api-mock');
+const { createMockSocket } = require('@diegobelarmino/actus-api-mock');
 
 const sock = createMockSocket({ latenciaMs: 0 });
 await sock.sendMessage('5511...@s.whatsapp.net', { text: 'oi' });

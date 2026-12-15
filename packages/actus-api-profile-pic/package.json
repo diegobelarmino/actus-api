@@ -1,5 +1,5 @@
 {
-  "name": "actus-api-profile-pic",
+  "name": "@diegobelarmino/actus-api-profile-pic",
   "version": "0.1.0",
   "description": "Fetch, cache and serve WhatsApp profile pictures. LID-aware, CDN-safe, storage-agnostic, zero dependencies. Works with Baileys.",
   "license": "MIT",

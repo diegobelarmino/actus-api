@@ -5,9 +5,9 @@
 ## Pacotes afetados
 
 - [ ] `actus-api`
-- [ ] `actus-api-send`
-- [ ] `actus-api-mock`
-- [ ] `actus-api-profile-pic`
+- [ ] `@diegobelarmino/actus-api-send`
+- [ ] `@diegobelarmino/actus-api-mock`
+- [ ] `@diegobelarmino/actus-api-profile-pic`
 - [ ] `@diegobelarmino/n8n-nodes-actus`
 
 ## Checklist

@@ -1,4 +1,4 @@
-# actus-api
+# @diegobelarmino/actus-api
 
 Motor de sessões de WhatsApp feito para **manter instâncias online** sem Bad MAC,
 sem dois processos no mesmo socket e sem sessão corrompida.
@@ -9,13 +9,13 @@ O adaptador padrão é o Baileys, mas o núcleo é provider-agnostic: você inje
 ## Instalação
 
 ```bash
-npm install actus-api @whiskeysockets/baileys
+npm install @diegobelarmino/actus-api @whiskeysockets/baileys
 ```
 
 ## Uso rápido
 
 ```js
-const { createActusApi } = require('actus-api');
+const { createActusApi } = require('@diegobelarmino/actus-api');
 
 const api = createActusApi({ authDir: './auth_states' });
 
@@ -102,7 +102,7 @@ As variáveis abaixo são lidas automaticamente (e podem ser sobrescritas via
 Também dá para montar a config explicitamente:
 
 ```js
-const { configFromEnv } = require('actus-api');
+const { configFromEnv } = require('@diegobelarmino/actus-api');
 const api = createActusApi({ authDir: './auth_states', session: configFromEnv() });
 ```
 
@@ -139,7 +139,7 @@ api.on('watchdog', ({ instanceName, downForMs }) => {});
 
 ```js
 const express = require('express');
-const { createActusApi } = require('actus-api');
+const { createActusApi } = require('@diegobelarmino/actus-api');
 
 const api = createActusApi({ authDir: './auth_states' });
 api.start();

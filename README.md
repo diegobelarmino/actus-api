@@ -1,8 +1,8 @@
 # Actus API
 
 [![CI](https://github.com/diegobelarmino/actus-api/actions/workflows/ci.yml/badge.svg)](https://github.com/diegobelarmino/actus-api/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/actus-api.svg)](https://www.npmjs.com/package/actus-api)
-[![licença](https://img.shields.io/npm/l/actus-api.svg)](./LICENSE)
+[![npm](https://img.shields.io/npm/v/@diegobelarmino/actus-api.svg)](https://www.npmjs.com/package/@diegobelarmino/actus-api)
+[![licença](https://img.shields.io/npm/l/@diegobelarmino/actus-api.svg)](./LICENSE)
 
 Um motor de WhatsApp **provider-agnostic** que mantém sessões online — e as
 ferramentas que nasceram resolvendo isso em produção.
@@ -15,17 +15,17 @@ o núcleo não depende do nome nem da lib: qualquer socket que exponha
 
 | Pacote | O que resolve | Status |
 | --- | --- | --- |
-| [`actus-api`](./packages/actus-api) | Motor de sessões: auth state, lock, reconexão, keepalive, watchdog, health | ✅ [v0.1](https://www.npmjs.com/package/actus-api) |
-| [`actus-api-profile-pic`](./packages/actus-api-profile-pic) | Foto de perfil que não quebra (CDN 403, LID, cache) | ✅ [v0.1](https://www.npmjs.com/package/actus-api-profile-pic) |
-| [`actus-api-send`](./packages/actus-api-send) | Envio confiável: número normalizado, cadência anti-ban, retry e lote | ✅ [v0.1](https://www.npmjs.com/package/actus-api-send) |
-| [`actus-api-mock`](./packages/actus-api-mock) | Testar bots sem número real (fake WhatsApp em memória) | ✅ [v0.1](https://www.npmjs.com/package/actus-api-mock) |
+| [`@diegobelarmino/actus-api`](./packages/actus-api) | Motor de sessões: auth state, lock, reconexão, keepalive, watchdog, health | ✅ [v0.1](https://www.npmjs.com/package/@diegobelarmino/actus-api) |
+| [`@diegobelarmino/actus-api-profile-pic`](./packages/actus-api-profile-pic) | Foto de perfil que não quebra (CDN 403, LID, cache) | ✅ [v0.1](https://www.npmjs.com/package/@diegobelarmino/actus-api-profile-pic) |
+| [`@diegobelarmino/actus-api-send`](./packages/actus-api-send) | Envio confiável: número normalizado, cadência anti-ban, retry e lote | ✅ [v0.1](https://www.npmjs.com/package/@diegobelarmino/actus-api-send) |
+| [`@diegobelarmino/actus-api-mock`](./packages/actus-api-mock) | Testar bots sem número real (fake WhatsApp em memória) | ✅ [v0.1](https://www.npmjs.com/package/@diegobelarmino/actus-api-mock) |
 | [`@diegobelarmino/n8n-nodes-actus`](./packages/n8n-nodes-actus) | Nodes do n8n: mensagem, mídia, digitando/gravando e instância | ✅ [v0.1](https://www.npmjs.com/package/@diegobelarmino/n8n-nodes-actus) |
-| `actus-api-store-redis` | Auth state e locks em Redis para multi-processo | 📋 planejado |
-| `actus-api-store-postgres` | Auth state e locks em Postgres | 📋 planejado |
-| `actus-api-webjs-compat` | Camada de migração `whatsapp-web.js` → Actus API | 📋 planejado |
-| `actus-api-bot-kit` | Middleware, estado de conversa e plugins | 📋 planejado |
-| `actus-api-cli` | Exportar/enviar em lote pela linha de comando | 📋 planejado |
-| `actus-api-otel` | Traces/métricas de conexão, reconexão e throughput | 📋 planejado |
+| `@diegobelarmino/actus-api-store-redis` | Auth state e locks em Redis para multi-processo | 📋 planejado |
+| `@diegobelarmino/actus-api-store-postgres` | Auth state e locks em Postgres | 📋 planejado |
+| `@diegobelarmino/actus-api-webjs-compat` | Camada de migração `whatsapp-web.js` → Actus API | 📋 planejado |
+| `@diegobelarmino/actus-api-bot-kit` | Middleware, estado de conversa e plugins | 📋 planejado |
+| `@diegobelarmino/actus-api-cli` | Exportar/enviar em lote pela linha de comando | 📋 planejado |
+| `@diegobelarmino/actus-api-otel` | Traces/métricas de conexão, reconexão e throughput | 📋 planejado |
 
 ## Regras do monorepo
 
@@ -40,11 +40,11 @@ o núcleo não depende do nome nem da lib: qualquer socket que exponha
 ## Começando pelo motor
 
 ```bash
-npm install actus-api @whiskeysockets/baileys
+npm install @diegobelarmino/actus-api @whiskeysockets/baileys
 ```
 
 ```js
-const { createActusApi } = require('actus-api');
+const { createActusApi } = require('@diegobelarmino/actus-api');
 
 const api = createActusApi({ authDir: './auth_states' });
 
@@ -59,6 +59,22 @@ Veja a configuração completa em [`packages/actus-api`](./packages/actus-api).
 Mantenha `auth_states/` fora do controle de versão: é lá que ficam as
 credenciais da sessão. Para reportar falhas de segurança, use o canal privado do
 [`SECURITY.md`](./SECURITY.md).
+
+## GitHub Packages
+
+Os mesmos pacotes também são publicados no GitHub Packages (registry
+`npm.pkg.github.com`). O npm exige autenticação mesmo para pacotes públicos:
+
+```bash
+# .npmrc do projeto (ou ~/.npmrc)
+# @diegobelarmino:registry=https://npm.pkg.github.com
+# //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+npm install @diegobelarmino/actus-api
+```
+
+O `GITHUB_TOKEN` precisa de `read:packages` (um PAT classic ou fine-grained com
+permissão de leitura de pacotes). A publicação é feita pelo workflow
+`publish-github.yml` (Actions → "Publicar pacote no GitHub Packages"), por pacote.
 
 ## Por que isso importa para o programa Claude for Open Source
 

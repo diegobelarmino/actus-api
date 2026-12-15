@@ -1,0 +1,57 @@
+name: Publicar pacote no GitHub Packages
+
+# Publicação por pacote, manual.
+#
+# Usa o GITHUB_TOKEN do próprio workflow (permission packages: write), sem
+# token de longa duração. O pacote precisa estar com nome escopado
+# (@diegobelarmino/...) — o GitHub Packages npm exige escopo.
+
+on:
+  workflow_dispatch:
+    inputs:
+      pacote:
+        description: Diretório do pacote em packages/ (actus-api, actus-api-send...)
+        required: true
+        type: choice
+        options:
+          - actus-api
+          - actus-api-send
+          - actus-api-mock
+          - actus-api-profile-pic
+          - n8n-nodes-actus
+      versao:
+        description: Versão já commitada (ex. 0.1.0)
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    name: ${{ inputs.pacote }}@${{ inputs.versao }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-packages
+      url: https://github.com/diegobelarmino/actus-api/pkgs/npm/${{ inputs.pacote }}
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@diegobelarmino"
+          package-manager-cache: false
+
+      - name: Instalar e testar
+        run: |
+          npm install --ignore-scripts
+          npm test
+
+      - name: Publicar no GitHub Packages
+        run: npm publish --workspace packages/${{ inputs.pacote }} --access public --registry https://npm.pkg.github.com
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

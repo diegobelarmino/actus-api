@@ -3,7 +3,7 @@
 /**
  * Exemplo mínimo: conecta uma instância e imprime o QR no terminal.
  *
- *   npm install actus-api @whiskeysockets/baileys qrcode-terminal
+ *   npm install @diegobelarmino/actus-api @whiskeysockets/baileys qrcode-terminal
  *   node examples/basic.js
  */
 

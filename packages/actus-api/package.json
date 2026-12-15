@@ -1,5 +1,5 @@
 {
-  "name": "actus-api",
+  "name": "@diegobelarmino/actus-api",
   "version": "0.1.0",
   "description": "Provider-agnostic WhatsApp session engine that keeps instances online: auth state, instance lock, reconnect, keepalive, health check and watchdog. Baileys adapter included.",
   "license": "MIT",

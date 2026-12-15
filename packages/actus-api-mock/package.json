@@ -1,5 +1,5 @@
 {
-  "name": "actus-api-mock",
+  "name": "@diegobelarmino/actus-api-mock",
   "version": "0.1.0",
   "description": "WhatsApp falso em memória para testar bots sem número real: sendMessage, eventos, latência e injeção de falha.",
   "license": "MIT",

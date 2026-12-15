@@ -7,10 +7,10 @@ anteriores a `0.1.0` não são suportadas.
 
 | Pacote | Suporte |
 | --- | --- |
-| `actus-api` | `0.1.x` |
-| `actus-api-send` | `0.1.x` |
-| `actus-api-mock` | `0.1.x` |
-| `actus-api-profile-pic` | `0.1.x` |
+| `@diegobelarmino/actus-api` | `0.1.x` |
+| `@diegobelarmino/actus-api-send` | `0.1.x` |
+| `@diegobelarmino/actus-api-mock` | `0.1.x` |
+| `@diegobelarmino/actus-api-profile-pic` | `0.1.x` |
 | `@diegobelarmino/n8n-nodes-actus` | `0.1.x` |
 
 ## Como reportar uma vulnerabilidade

@@ -1,4 +1,4 @@
-# actus-api-profile-pic
+# @diegobelarmino/actus-api-profile-pic
 
 Foto de perfil do WhatsApp, sem as três armadilhas que quebram em produção:
 
@@ -14,7 +14,7 @@ Zero dependências de runtime. Node 18+.
 ## Instalação
 
 ```bash
-npm install actus-api-profile-pic
+npm install @diegobelarmino/actus-api-profile-pic
 ```
 
 Funciona com qualquer socket que exponha `profilePictureUrl` — o adaptador
@@ -27,7 +27,7 @@ const makeWASocket = require('@whiskeysockets/baileys').default;
 const {
   createProfilePicService,
   createLocalStorage,
-} = require('actus-api-profile-pic');
+} = require('@diegobelarmino/actus-api-profile-pic');
 
 const sock = makeWASocket({ /* ... */ });
 
@@ -93,7 +93,7 @@ página de erro 403 como se fosse `.jpg`.
 ## Integração com Express
 
 ```js
-const { createLocalStorage } = require('actus-api-profile-pic');
+const { createLocalStorage } = require('@diegobelarmino/actus-api-profile-pic');
 const storage = createLocalStorage({ dir: './uploads/profile_pics', publicPath: '/api/v1/profile-pics' });
 
 app.get('/api/v1/profile-pics/:file', async (req, res) => {

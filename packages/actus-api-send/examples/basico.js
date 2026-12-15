@@ -16,7 +16,7 @@ const fake = process.argv.includes('--fake');
 
 async function socketDeExemplo() {
   if (!fake) {
-    const { createActusApi } = require('actus-api');
+    const { createActusApi } = require('@diegobelarmino/actus-api');
     const api = createActusApi({ authDir: './auth_states' });
     api.on('qr', ({ instanceName, qr }) => console.log(instanceName, 'QR:', qr));
     await api.connect('empresa-1');

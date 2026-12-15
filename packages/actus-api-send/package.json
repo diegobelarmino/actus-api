@@ -1,5 +1,5 @@
 {
-  "name": "actus-api-send",
+  "name": "@diegobelarmino/actus-api-send",
   "version": "0.1.0",
   "description": "Envio de mensagens WhatsApp confiável sobre actus-api: normalização de número, cadência anti-ban, retry com backoff e lote com relatório por item.",
   "license": "MIT",
@@ -38,10 +38,10 @@
   },
   "author": "Diego Belarmino (https://github.com/diegobelarmino)",
   "peerDependencies": {
-    "actus-api": ">=0.1.0"
+    "@diegobelarmino/actus-api": ">=0.1.0"
   },
   "peerDependenciesMeta": {
-    "actus-api": {
+    "@diegobelarmino/actus-api": {
       "optional": true
     }
   },

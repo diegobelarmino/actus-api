@@ -14,7 +14,7 @@ Todos os testes precisam passar em Node 18, 20 e 22.
 
 ## Novos pacotes
 
-- Nome: `actus-api-<coisa>` (ex.: `actus-api-mock`).
+- Nome: `@diegobelarmino/actus-api-<coisa>` (ex.: `@diegobelarmino/actus-api-mock`).
 - Zero dependência de runtime quando possível.
 - CommonJS + JSDoc (o ecossistema WhatsApp é majoritariamente CJS).
 - README com: problema → solução → exemplo de 10 linhas.

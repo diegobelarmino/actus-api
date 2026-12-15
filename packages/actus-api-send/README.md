@@ -1,22 +1,22 @@
-# actus-api-send
+# @diegobelarmino/actus-api-send
 
 Envio de WhatsApp que não perde mensagem e não queima o número.
 
-Complemento do [`actus-api`](https://www.npmjs.com/package/actus-api): normaliza o
+Complemento do [`@diegobelarmino/actus-api`](https://www.npmjs.com/package/@diegobelarmino/actus-api): normaliza o
 número, respeita uma cadência entre envios, tenta de novo quando a falha é de rede
 e devolve relatório por item no lote. Zero dependência de runtime.
 
 ## Instalação
 
 ```bash
-npm install actus-api-send actus-api
+npm install @diegobelarmino/actus-api-send @diegobelarmino/actus-api
 ```
 
 ## Uso rápido
 
 ```js
-const { createActusApi } = require('actus-api');
-const { createSender } = require('actus-api-send');
+const { createActusApi } = require('@diegobelarmino/actus-api');
+const { createSender } = require('@diegobelarmino/actus-api-send');
 
 const api = createActusApi({ authDir: './auth_states' });
 await api.connect('empresa-1');
@@ -101,7 +101,7 @@ parar no primeiro erro.
 ## Utilitários
 
 ```js
-const { paraJid, ehGrupo, numeroDe } = require('actus-api-send');
+const { paraJid, ehGrupo, numeroDe } = require('@diegobelarmino/actus-api-send');
 
 paraJid('+55 (11) 99999-9999'); // '5511999999999@s.whatsapp.net'
 paraJid('120363000000000000@g.us'); // devolve igual
