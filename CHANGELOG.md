@@ -19,7 +19,11 @@ separadamente no npm.
   dependências de desenvolvimento do `n8n-workflow` e será resolvido quando o
   n8n migrar para o zod 4.
 - CI passa a conferir o tarball de cada pacote com `npm pack --dry-run`.
-- `ROADMAP.md` sincronizado com o que já foi publicado.
+- `ROADMAP.md` sincronizado com o estado real de publicação.
+- README e ROADMAP corrigidos: apenas `@diegobelarmino/n8n-nodes-actus` está
+  publicado no npm; os quatro pacotes principais aguardam a primeira publicação manual.
+- Nota de status de publicação adicionada aos READMEs dos quatro pacotes principais.
+- Seção interna de estratégia removida do README e do ROADMAP (preservada em `divulgacao/`).
 
 ## 0.1.0 — 2026-12-04
 

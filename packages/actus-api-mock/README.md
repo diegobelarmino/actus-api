@@ -2,6 +2,9 @@
 
 WhatsApp falso, em memória, para testar bot sem número real, sem QR e sem rede.
 
+> **Status:** ainda não publicado no npm — a primeira publicação é manual e está
+> pendente. Enquanto isso, use o pacote a partir do monorepo (`packages/actus-api-mock`).
+
 ```bash
 npm install --save-dev @diegobelarmino/actus-api-mock
 ```

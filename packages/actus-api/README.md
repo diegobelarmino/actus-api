@@ -8,6 +8,9 @@ O adaptador padrão é o Baileys, mas o núcleo é provider-agnostic: você inje
 
 ## Instalação
 
+> **Status:** ainda não publicado no npm — a primeira publicação é manual e está
+> pendente. Enquanto isso, use o pacote a partir do monorepo (`packages/actus-api`).
+
 ```bash
 npm install @diegobelarmino/actus-api @whiskeysockets/baileys
 ```

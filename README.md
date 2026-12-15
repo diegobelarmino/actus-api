@@ -1,8 +1,7 @@
 # Actus API
 
 [![CI](https://github.com/diegobelarmino/actus-api/actions/workflows/ci.yml/badge.svg)](https://github.com/diegobelarmino/actus-api/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/@diegobelarmino/actus-api.svg)](https://www.npmjs.com/package/@diegobelarmino/actus-api)
-[![licença](https://img.shields.io/npm/l/@diegobelarmino/actus-api.svg)](./LICENSE)
+[![licença](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
 Um motor de WhatsApp **provider-agnostic** que mantém sessões online — e as
 ferramentas que nasceram resolvendo isso em produção.
@@ -15,11 +14,11 @@ o núcleo não depende do nome nem da lib: qualquer socket que exponha
 
 | Pacote | O que resolve | Status |
 | --- | --- | --- |
-| [`@diegobelarmino/actus-api`](./packages/actus-api) | Motor de sessões: auth state, lock, reconexão, keepalive, watchdog, health | ✅ [v0.1](https://www.npmjs.com/package/@diegobelarmino/actus-api) |
-| [`@diegobelarmino/actus-api-profile-pic`](./packages/actus-api-profile-pic) | Foto de perfil que não quebra (CDN 403, LID, cache) | ✅ [v0.1](https://www.npmjs.com/package/@diegobelarmino/actus-api-profile-pic) |
-| [`@diegobelarmino/actus-api-send`](./packages/actus-api-send) | Envio confiável: número normalizado, cadência anti-ban, retry e lote | ✅ [v0.1](https://www.npmjs.com/package/@diegobelarmino/actus-api-send) |
-| [`@diegobelarmino/actus-api-mock`](./packages/actus-api-mock) | Testar bots sem número real (fake WhatsApp em memória) | ✅ [v0.1](https://www.npmjs.com/package/@diegobelarmino/actus-api-mock) |
-| [`@diegobelarmino/n8n-nodes-actus`](./packages/n8n-nodes-actus) | Nodes do n8n: mensagem, mídia, digitando/gravando e instância | ✅ [v0.1](https://www.npmjs.com/package/@diegobelarmino/n8n-nodes-actus) |
+| [`@diegobelarmino/actus-api`](./packages/actus-api) | Motor de sessões: auth state, lock, reconexão, keepalive, watchdog, health | 🚧 v0.1 pronto — 1ª publicação no npm pendente |
+| [`@diegobelarmino/actus-api-profile-pic`](./packages/actus-api-profile-pic) | Foto de perfil que não quebra (CDN 403, LID, cache) | 🚧 v0.1 pronto — 1ª publicação no npm pendente |
+| [`@diegobelarmino/actus-api-send`](./packages/actus-api-send) | Envio confiável: número normalizado, cadência anti-ban, retry e lote | 🚧 v0.1 pronto — 1ª publicação no npm pendente |
+| [`@diegobelarmino/actus-api-mock`](./packages/actus-api-mock) | Testar bots sem número real (fake WhatsApp em memória) | 🚧 v0.1 pronto — 1ª publicação no npm pendente |
+| [`@diegobelarmino/n8n-nodes-actus`](./packages/n8n-nodes-actus) | Nodes do n8n: mensagem, mídia, digitando/gravando e instância | ✅ [v0.1 no npm](https://www.npmjs.com/package/@diegobelarmino/n8n-nodes-actus) |
 | `@diegobelarmino/actus-api-store-redis` | Auth state e locks em Redis para multi-processo | 📋 planejado |
 | `@diegobelarmino/actus-api-store-postgres` | Auth state e locks em Postgres | 📋 planejado |
 | `@diegobelarmino/actus-api-webjs-compat` | Camada de migração `whatsapp-web.js` → Actus API | 📋 planejado |
@@ -38,6 +37,20 @@ o núcleo não depende do nome nem da lib: qualquer socket que exponha
   e exemplo executável em `examples/` quando faz sentido.
 
 ## Começando pelo motor
+
+> **Status de publicação:** o `@diegobelarmino/n8n-nodes-actus` já está no npm.
+> Os quatro pacotes principais (`actus-api`, `actus-api-send`, `actus-api-mock` e
+> `actus-api-profile-pic`) ainda aguardam a primeira publicação manual no npm.
+> Até lá, use o checkout local:
+
+```bash
+git clone https://github.com/diegobelarmino/actus-api
+cd actus-api
+npm install --ignore-scripts
+npm test
+```
+
+Quando os pacotes estiverem publicados, a instalação será:
 
 ```bash
 npm install @diegobelarmino/actus-api @whiskeysockets/baileys
@@ -62,8 +75,9 @@ credenciais da sessão. Para reportar falhas de segurança, use o canal privado 
 
 ## GitHub Packages
 
-Os mesmos pacotes também são publicados no GitHub Packages (registry
-`npm.pkg.github.com`). O npm exige autenticação mesmo para pacotes públicos:
+Os pacotes também podem ser publicados no GitHub Packages (registry
+`npm.pkg.github.com`) pelo workflow manual `publish-github.yml`. O npm exige
+autenticação mesmo para pacotes públicos:
 
 ```bash
 # .npmrc do projeto (ou ~/.npmrc)
@@ -76,9 +90,9 @@ O `GITHUB_TOKEN` precisa de `read:packages` (um PAT classic ou fine-grained com
 permissão de leitura de pacotes). A publicação é feita pelo workflow
 `publish-github.yml` (Actions → "Publicar pacote no GitHub Packages"), por pacote.
 
-## Por que isso importa para o programa Claude for Open Source
+## Documentação
 
-O programa mede adoção real (downloads/dependentes), não estrelas. Estes pacotes
-são publicáveis no npm e resolvem dores que qualquer pessoa que opera WhatsApp
-tem. A trilha mais controlável, porém, continua sendo contribuir com PRs em repos
-existentes (Baileys, whatsapp-web.js, SDKs MCP).
+- [ROADMAP.md](./ROADMAP.md) — o que está pronto e os próximos pacotes
+- [CHANGELOG.md](./CHANGELOG.md) — histórico de versões
+- [CONTRIBUTING.md](./CONTRIBUTING.md) — como rodar os testes e enviar mudanças
+- [SECURITY.md](./SECURITY.md) — como reportar vulnerabilidades

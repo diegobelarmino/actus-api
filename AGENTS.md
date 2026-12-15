@@ -19,7 +19,9 @@ npm pack -w <pacote> --dry-run   # confere o tarball antes de publicar
 - Nada de código do CRM: só padrões genéricos e reimplementações limpas.
 - Node >= 18.
 - Publicação no npm é por pacote; a primeira versão precisa de aprovação manual
-  (staged publishing) e as seguintes saem por Trusted Publishing.
+  (staged publishing) e as seguintes saem por Trusted Publishing. Estado atual:
+  `n8n-nodes-actus` está publicado em 0.1.0; os quatro pacotes principais ainda
+  aguardam a primeira publicação manual.
 
 ## Estrutura
 

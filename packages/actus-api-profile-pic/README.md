@@ -13,6 +13,9 @@ Zero dependências de runtime. Node 18+.
 
 ## Instalação
 
+> **Status:** ainda não publicado no npm — a primeira publicação é manual e está
+> pendente. Enquanto isso, use o pacote a partir do monorepo (`packages/actus-api-profile-pic`).
+
 ```bash
 npm install @diegobelarmino/actus-api-profile-pic
 ```

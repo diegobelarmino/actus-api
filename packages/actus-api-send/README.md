@@ -2,11 +2,15 @@
 
 Envio de WhatsApp que não perde mensagem e não queima o número.
 
-Complemento do [`@diegobelarmino/actus-api`](https://www.npmjs.com/package/@diegobelarmino/actus-api): normaliza o
+Complemento do [`@diegobelarmino/actus-api`](../actus-api/README.md): normaliza o
 número, respeita uma cadência entre envios, tenta de novo quando a falha é de rede
 e devolve relatório por item no lote. Zero dependência de runtime.
 
 ## Instalação
+
+> **Status:** ainda não publicado no npm — a primeira publicação é manual e está
+> pendente. Enquanto isso, use os pacotes a partir do monorepo
+> (`packages/actus-api-send` e `packages/actus-api`).
 
 ```bash
 npm install @diegobelarmino/actus-api-send @diegobelarmino/actus-api
